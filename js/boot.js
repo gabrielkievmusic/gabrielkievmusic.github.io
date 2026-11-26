@@ -55,6 +55,18 @@ function initializeOS() {
     bootTransitionScreen.style.display = 'none';
     desktop.style.display = 'grid';
     desktop.classList.add('crtSwitch');
+
+    // Preload hover images
+    const hoverIcons = [
+        './images/icons/easel-hover-icon.png',
+        './images/icons/open-book-icon.png',
+        './images/icons/mail-open-icon.png'
+    ];
+
+    hoverIcons.forEach((src) => {
+        const img = new Image();
+        img.src = src;
+    });
 }
 
 export function initBoot() {

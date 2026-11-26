@@ -594,6 +594,15 @@ input[type=range].vslider {
   border: 1px solid var(--text-color);
 }
 
+.about-links-section {
+  height: auto;
+  padding: 5px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-around;
+}
+
 #mail-window {
   width: 65%;
   height: 85%;
