@@ -32,17 +32,21 @@ function createStaticNoise(ctx) {
 
 
 /* --- RADIO STATIONS --- */
+/* Cloudflare CDN */
+const RADIO_CDN = 'https://pub-db2777921eb94e268312e6067f9f9b26.r2.dev';
+
 /* Station mapping */
 const stationConfigs = [
+    
     /* FM */
     {
         id: 'fm-98',
         freq: 98,
         isBanked: true,
         tracks: [
-            {file: './audio/stations/fm-98/Anomnia - I Dont Wanna Be.mp3', link: 'https://linktr.ee/anomnia'},
-            {file: './audio/stations/fm-98/Anomnia - Bodies.mp3', link: 'https://linktr.ee/anomnia'},
-            {file: './audio/stations/fm-98/Anomnia - Wont You Say Anything.mp3', link: 'https://linktr.ee/anomnia'}
+            {file: `${RADIO_CDN}/stations/fm-98/Anomnia-I_Dont_Wanna_Be.mp3`, link: 'https://linktr.ee/anomnia'},
+            {file: `${RADIO_CDN}/stations/fm-98/Anomnia-Bodies.mp3`, link: 'https://linktr.ee/anomnia'},
+            {file: `${RADIO_CDN}/stations/fm-98/Anomnia-Wont_You_Say_Anything.mp3`, link: 'https://linktr.ee/anomnia'}
         ]
     },
     {
@@ -50,22 +54,24 @@ const stationConfigs = [
         freq: 107,
         isBanked: true,
         tracks: [
-            {file: './audio/stations/fm-107/1 - dorian.mp3', link: 'https://soundcloud.com/gabriel-kiev-375092820'},
-            {file: './audio/stations/fm-107/2 - lydian.mp3', link: 'https://soundcloud.com/gabriel-kiev-375092820'},
-            //'./audio/stations/fm-107/3 - aeolian.mp3',
-            {file: './audio/stations/fm-107/4 - locrian.mp3', link: 'https://soundcloud.com/gabriel-kiev-375092820'},
-            {file: './audio/stations/fm-107/5 - phrygian.mp3', link: 'https://soundcloud.com/gabriel-kiev-375092820'},
-            //'./audio/stations/fm-107/6 - mixolydian.mp3',
-            {file: './audio/stations/fm-107/7 - ionian.mp3', link: 'https://soundcloud.com/gabriel-kiev-375092820'}
+            {file: `${RADIO_CDN}/stations/fm-107/1-dorian.mp3`, link: 'https://soundcloud.com/gabriel-kiev-375092820'},
+            {file: `${RADIO_CDN}/stations/fm-107/2-lydian.mp3`, link: 'https://soundcloud.com/gabriel-kiev-375092820'},
+            //`${RADIO_CDN}/stations/fm-107/3-aeolian.mp3`,
+            {file: `${RADIO_CDN}/stations/fm-107/4-locrian.mp3`, link: 'https://soundcloud.com/gabriel-kiev-375092820'},
+            {file: `${RADIO_CDN}/stations/fm-107/5-phrygian.mp3`, link: 'https://soundcloud.com/gabriel-kiev-375092820'},
+            //`${RADIO_CDN}/stations/fm-107/6-mixolydian.mp3`,
+            {file: `${RADIO_CDN}/stations/fm-107/7-ionian.mp3`, link: 'https://soundcloud.com/gabriel-kiev-375092820'}
         ]
     },
+
     /* AM */
     {
         id: 'am-75',
         freq: 75,
         isBanked: true,
         tracks: [
-            {file: './audio/stations/am-75/ambient-test.mp3', link: null}
+            {file: `${RADIO_CDN}/stations/am-75/ambient-test.mp3`, link: null},
+            {file: `${RADIO_CDN}/stations/am-75/ssmd-pd-granular-demo.mp3`, link: null}
         ]
     }
 ];

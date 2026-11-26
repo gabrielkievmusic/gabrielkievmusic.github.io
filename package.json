@@ -1,0 +1,27 @@
+{
+  "name": "gabrielkievmusic.github.io",
+  "version": "0.1.0",
+  "description": "My GitHub Pages music and sound design portfolio.",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gabrielkievmusic/gabrielkievmusic.github.io.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/gabrielkievmusic/gabrielkievmusic.github.io/issues"
+  },
+  "homepage": "https://github.com/gabrielkievmusic/gabrielkievmusic.github.io#readme",
+  "devDependencies": {
+    "sass": "^1.108.2",
+    "vite": "^8.4.0"
+  }
+}
