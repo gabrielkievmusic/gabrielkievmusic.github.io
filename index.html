@@ -57,7 +57,7 @@
         <div id="desktop">
     
             <!-- About Me-->
-            <div class="desktop-icon" id="about-icon" data-hover="generative">
+            <div class="desktop-icon" id="about-icon" data-app="about" data-hover="generative">
                 <img src="./images/icons/text-icon.png" alt="About Me">
                 <p>About Me</p>
             </div>
@@ -90,7 +90,7 @@
                                 <p>Github</p>
                             </div>
                         </a>
-                        <div class="desktop-icon">
+                        <div class="desktop-icon" data-app="mail">
                             <img src="./images/icons/mail-icon.png" alt="Email Link">
                             <p>E-mail</p>
                         </div>
@@ -107,13 +107,12 @@
                         </a>
                     </ul>
                 </div>
-    
             </div>
 
 
             <!---------------------------------------------------------------------------------------------------------------------->
             <!-- Cymatic Easel -->
-            <div class="desktop-icon hover-change-img" id="easel-icon" data-hover="generative"
+            <div class="desktop-icon hover-change-img" id="easel-icon" data-app="easel" data-hover="generative"
                  style="--icon-default: url('/images/icons/easel-icon.png');
                         --icon-hover: url('/images/icons/easel-hover-icon.png');">
                 <img src="./images/icons/easel-icon.png" alt="Cymatic Easel">
@@ -147,7 +146,7 @@
 
             <!---------------------------------------------------------------------------------------------------------------------->
             <!-- Mail -->
-            <div class="desktop-icon hover-change-img" id="mail-icon" data-hover="generative"
+            <div class="desktop-icon hover-change-img" id="mail-icon" data-app="mail" data-hover="generative"
                  style="--icon-default: url('/images/icons/mail-icon.png');
                         --icon-hover: url('/images/icons/mail-open-icon.png');">
                 <img src="/images/icons/mail-icon.png" alt="Mail">
@@ -358,20 +357,19 @@
     
             <!---------------------------------------------------------------------------------------------------------------------->
             <!-- Soundcloud -->
-            <a href="https://soundcloud.com/gabriel-kiev-375092820" target="_blank" rel="noopener noreferrer" style="text-decoration: none;" data-hover="generative">
-                <!-- Demo folder -->
+            <!-- <a href="https://soundcloud.com/gabriel-kiev-375092820" target="_blank" rel="noopener noreferrer" style="text-decoration: none;" data-hover="generative">
                 <div class="desktop-icon hover-change-img" id="soundcloud-icon"
                      style="--icon-default: url('/images/icons/folder2-icon.png');
                             --icon-hover: url('/images/icons/folder1-icon.png');">
                     <img src="/images/icons/folder2-icon.png" alt="Demo Folder">
                     <p>Soundcloud</p>
                 </div>
-            </a>
+            </a> -->
         
     
             <!---------------------------------------------------------------------------------------------------------------------->
             <!-- System settings -->
-            <div class="desktop-icon" id="settings-icon" data-hover="generative">
+            <div class="desktop-icon" id="settings-icon" data-app="settings" data-hover="generative">
                 <img src="./images/icons/gears-icon.png" alt="System Settings">
                 <p>System Settings</p>
             </div>
@@ -460,7 +458,7 @@
 
             <!---------------------------------------------------------------------------------------------------------------------->
             <!-- User Guide -->
-            <div class="desktop-icon hover-change-img" id="user-guide-icon" data-hover="generative"
+            <div class="desktop-icon hover-change-img" id="user-guide-icon" data-app="user-guide" data-hover="generative"
                  style="--icon-default: url('/images/icons/closed-book-icon.png');
                         --icon-hover: url('/images/icons/open-book-icon.png');">
                 <img src="/images/icons/closed-book-icon.png" alt="User Guide">

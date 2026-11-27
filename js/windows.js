@@ -12,38 +12,25 @@ export function bringToFront(windowElement) {
 }
 
 export function initWindows() {
-
+    /* Setup all window functionality */
     const allWindows = document.querySelectorAll('.window');
     allWindows.forEach(win => {
-        win.addEventListener('mousedown', () => bringToFront(win));
-    });
+        // Get program name
+        const appName = win.id.replace('-window', '');
 
-
-    // Window opening/closing logic + info button logic
-    const desktopIcons = document.querySelectorAll('.desktop-icon');
-    desktopIcons.forEach(icon => {
-        // Gets program name
-        const appName = icon.id.replace('-icon', '');
-
-        // Gets elements by naming convention
-        const win = document.getElementById(`${appName}-window`);
+        // Get button elements
         const closeBtn = document.getElementById(`close-${appName}`);
         const infoBtn = win ? win.querySelector('.info-btn') : null;
 
-        // Null case
-        if (!win || !closeBtn) return;
-
-        /* Listeners */
-        // Z-Index
-        icon.addEventListener('click', () => {
-            win.style.display = 'flex';
-            bringToFront(win);
-        });
+        // Focus
+        win.addEventListener('mousedown', () => bringToFront(win));
 
         // Close button
-        closeBtn.addEventListener('click', () => {
-            win.style.display = 'none';
-        });
+        if (closeBtn) {
+            closeBtn.addEventListener('click', () => {
+                win.style.display = 'none';
+            });
+        }
 
         // Info button
         if (infoBtn) {
@@ -70,9 +57,23 @@ export function initWindows() {
 
     });
 
+
+    /* Window opening logic via data-app attribute */
+    const appTriggers = document.querySelectorAll('[data-app]');
+    appTriggers.forEach(trigger => {
+        const appName = trigger.dataset.app;
+        const win = document.getElementById(`${appName}-window`);
+        if (!win) return;
+
+        // Open and bring to front
+        trigger.addEventListener('click', () => {
+            win.style.display = 'flex';
+            bringToFront(win);
+        });
+    });
+
     /* Initialize window drag functionality */
     initWindowDrag(allWindows);
-
 }
 
 function initWindowDrag(allWindows) {
