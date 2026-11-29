@@ -1,0 +1,110 @@
+<!-- Radio -->
+<div class="desktop-icon" id="radio-icon" data-hover="generative">
+    <img src="./images/icons/radio-icon.png" alt="Radio Icon">
+    <p>Radio</p>
+</div>
+<!-- Radio widget -->
+<div id="radio-widget">
+    <!-- Radio chassis -->
+    <div class="radio-chassis" data-sound="radio-chassis-click">
+
+        <!-- Top section -->
+        <div class="radio-top-section">
+            <!-- Grille -->
+            <div class="radio-grille"></div>
+
+            <!-- Magic Eye Valve -->
+            <div class="magic-eye-tube" data-sound="radio-glass"></div>
+        </div>
+
+        <!-- Middle section -->
+        <div class="radio-dial-section">
+            <!-- Band selector -->
+            <div class="band-selector" id="band-switch" data-sound="radio-switch">
+                <div class="band-selector-switch"></div>
+            </div>
+
+            <!-- Active band indicators -->
+            <div class="dial-side-labels">
+                <span class="band-label active">FM</span>
+                <span class="band-label">AM</span>
+            </div>
+
+            <!-- Frequency dial -->
+            <div class="dial-glass" data-sound="radio-glass">
+                <!-- FM band -->
+                <div class="dial-band" id="fm-band">
+                    <!-- Scale -->
+                    <div class="scale-numbers">
+                        <span>88</span><span>98</span><span>108</span>
+                    </div>
+                    
+                    <!-- Scale ticks -->
+                    <div class="scale-ticks"></div>
+                </div>
+
+                <!-- AM band -->
+                <div class="dial-band" id="am-band">
+                    <!-- Scale -->
+                    <div class="scale-numbers">
+                        <span>54</span><span>100</span><span>160</span>
+                    </div>
+                    
+                    <!-- Scale ticks -->
+                    <div class="scale-ticks"></div>
+                </div>
+
+                <!-- Needle -->
+                <div class="dial-needle"></div>
+            </div>
+        </div>
+
+        <!-- Bottom section -->
+        <div class="radio-controls">
+
+            <!-- Knobs -->
+            <div class="radio-controls-knobs">
+                <!-- Frequency knob -->
+                <div class="radio-control-group ui-knob-group" data-sound="mute">
+                    <div class="radio-knob ui-knob" data-infinite="true" knob-sensitivity="0.001">
+                        <div class="radio-knob-dial knob-dial tune-knob">
+                            <div class="radio-knob-cap"></div>
+                        </div>
+                    </div>
+                    <span class="radio-control-label">TUNE</span>
+                    <input type="range" class="hidden-input radio-freq-input" min="86" max="110" value="96" step="0.1" style="display: none;">
+                </div>
+
+                <!-- Volume knob -->
+                <div class="radio-control-group ui-knob-group" data-sound="mute">
+                    <div class="radio-knob ui-knob" data-snap="0.075">
+                        <div class="radio-knob-dial knob-dial vol-knob">
+                            <div class="radio-knob-cap"></div>
+                            <div class="radio-knob-pointer"></div>
+                        </div>
+                    </div>
+                    <span class="radio-control-label">VOLUME</span>
+                    <input type="range" class="hidden-input radio-volume-input" min="0" max="1" value="0" step="0.01" style="display: none;">
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="radio-controls-btns">
+                <button class="bank-btn" data-sound="radio-btn">&lt;</button>
+                <!-- Center buttons -->
+                <div class="radio-center-btns">
+                    <button class="radio-info-btn" data-target="guide-radio" data-sound="radio-btn">
+                        <span>i</span>
+                    </button>
+                    <button class="src-btn" data-sound="radio-btn">
+                        <span>SRC</span>
+                    </button>
+                </div>
+                <button class="bank-btn" data-sound="radio-btn">&gt;</button>
+            </div>
+
+            
+        </div>
+
+    </div>
+</div>

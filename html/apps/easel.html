@@ -1,0 +1,30 @@
+<!-- Cymatic Easel -->
+<div class="desktop-icon hover-change-img" id="easel-icon" data-app="easel" data-hover="generative"
+        style="--icon-default: url('/images/icons/easel-icon.png');
+            --icon-hover: url('/images/icons/easel-hover-icon.png');">
+    <img src="./images/icons/easel-icon.png" alt="Cymatic Easel">
+    <p>Cymatic Easel</p>
+</div>
+<!-- Cymatic Easel window -->
+<div class="window" id="easel-window">
+    <!-- Window header -->
+    <div class="window-header">
+        <span class="window-title">Cymatic Easel</span>
+        <div class="window-controls">
+            <button class="info-btn" data-target="guide-easel">i</button>
+            <button class="close-btn" id="close-easel">X</button>
+        </div>
+    </div>
+
+    <!-- Window content -->
+    <div class="window-content" id="easel-content">
+        <!-- Left - Oscillators -->
+        <div id="easel-oscillators"></div>
+            <!-- This div is generated in the easel.js script -->
+
+        <!-- Right - Cymatic canvas -->
+        <div id="easel-canvas-container">
+            <div id="canvas-placeholder"></div>
+        </div>
+    </div>
+</div>

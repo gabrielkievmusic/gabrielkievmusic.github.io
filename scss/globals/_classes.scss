@@ -60,7 +60,8 @@
 }
 
 .window {
-    // Floating window style
+    display: none;
+
     position: absolute;
     top: 50%;
     left: 50%;
@@ -77,7 +78,6 @@
     
     overflow: hidden; 
     
-    display: flex;
     flex-direction: column;
 }
 

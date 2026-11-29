@@ -1,3 +1,4 @@
+import { mountDesktopApps } from "./mount-apps.js"
 import { initBoot } from "./boot.js";
 import { initWindows } from "./windows.js";
 import { initCRT } from "./crt.js";
@@ -10,6 +11,7 @@ import { initUISounds } from "./sound/ui-sounds.js";
 import { DesktopDrone } from "./sound/desktop-drone.js";
 import { initSettingsMenu } from "./apps/system-settings.js";
 
+mountDesktopApps();
 
 initBoot();
 initCRT();

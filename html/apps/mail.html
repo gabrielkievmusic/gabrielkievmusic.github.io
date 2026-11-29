@@ -1,0 +1,94 @@
+<!-- Mail -->
+<div class="desktop-icon hover-change-img" id="mail-icon" data-app="mail" data-hover="generative"
+        style="--icon-default: url('/images/icons/mail-icon.png');
+            --icon-hover: url('/images/icons/mail-open-icon.png');">
+    <img src="/images/icons/mail-icon.png" alt="Mail">
+    <p>Mail</p>
+</div>
+<!-- Mail window -->
+<div class="window" id="mail-window">
+    <!-- Window header -->
+    <div class="window-header">
+        <span class="window-title">Mail</span>
+        <div class="window-controls">
+            <button class="close-btn" id="close-mail">X</button>
+        </div>
+    </div>
+
+    <!-- Window content -->
+    <div class="window-content" id="mail-content">
+        <h2>-- Send me electronic mail --</h2>
+        <div id="mail-header-group">
+            <div style="display: flex; flex-direction: column; justify-content: space-around; line-height: 1.2rem;">
+                <p>Feel free to send me a message using the form below.</p>
+                <p>Leave feedback, comments, questions...</p>
+                <p>You can write whatever you want for your name but make sure to leave your e-mail address if you want me to respond!</p>
+                <p>If you prefer to use your own mailing system, my address is: <i>gabrielkievmusic@gmail.com</i></p>    
+            </div>
+            <!-- ASCII Art-->
+            <pre class="ascii-art">      .    .                            .      . .    .                          
+    .                                              .                              .  
+      .               . .                    .                                       
+         .     .  .                                   .     .   .                 .  
+         ..    .     .                                    .  ...   .        .        
+      .             .          .  .-+%@@@@@@@@@@@@%*-.      ..                       
+                             .:@@@@@@@@@@@@@@@@@@@@@@@@@@-                           
+          .               .*@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#          .             
+                     .. -@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@=       .             
+                      =@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#     .             
+        .   .       -@@@@@@@@@@@@@@@@@@@@@@*@@@@@@@@@@@@@@@@@@@@@@@+                .
+    .             .@@@@@@@@@@@@@@@@@@@@@@-+@@:*@@@@@@@@@@@@@@@@@@@@@@.               
+                 :@@@@@@@@@@@@@@@@@@@@*.@@@@@@@*.@@@@@@@@@@@@@@@@@@@@@= .           .
+             .  =@@@@@@@@@@@@@@@@@@@-=@@@@@@@@@@@%-+@@@@@@@@@@@@@@@@@@@*   ..        
+               =@@@@@@@@@@@@@@@@@%.%@@@@%*=::-+%@@@@*:@@@@@@@@@@@@@@@@@@#            
+           .. -@@@@@@@@@@@@@@@@--@@@@*. -%@@@@@*. -@@@@:+@@@@@@@@@@@@@@@@+           
+       .     .@@@@@@@@@@@@@@%:*@@@@@. #@@%-..++:#@- #@@@@+:@@@@@@@@@@@@@@@:          
+    ..       #@@@@@@@@@@@@+:@@@@@@@ .@@%  #@@= .@@@:.@@@@@@@.+@@@@@@@@@@@@@  .       
+         .. .@@@@@@@@@@@:#@@@@@@@@- #@@ .@@@@* +@@@= @@@@@@@@@#.@@@@@@@@@@@-         
+     . ..   =@@@@@@@@@ @@@@@@@@@@@- %@* *@@@@..@@@@ :@@@@@@@@@@@@.@@@@@@@@@#         
+            %@@@@@@@@@  .@@@@@@@@@@ .@@ .@@%  =@@#.:@@@@@@@@@@@.  @@@@@@@@@@         
+            @@@@@@@@@@     =@@@@@@@% .%@#--+@%-..=@@@@@@@@@@#.    @@@@@@@@@@.        
+            @@@@@@@@@@       .#@@@@@@*. -#%@@@%*:#@@@@@@@@=       @@@@@@@@@@.        
+     ..     @@@@@@@@@@          :@@@@@@@@#=::-*@@@@@@@@@.         @@@@@@@@@@.        
+            #@@@@@@@@@   .         *@@@@@@@@@@@@@@@@@*            @@@@@@@@@@         
+            -@@@@@@@@@   .           :@@@@-   *@@@@-   .          @@@@@@@@@+         
+      .     .@@@@@@@@@                #*.       -@:  .            @@@@@@@@@:         
+        .    +@@@@@@@@             -%-        .   .#* .           @@@@@@@@#          
+     .        @@@@@@@@          .##                  =%.    .     @@@@@@@@.          
+              .@@@@@@@        -@-        .   .         :@=  .     @@@@@@@:           
+               :@@@@@@      *#.     .        .       .    *#.    .@@@@@@-    .       
+          .     .@@@@@   .@- .      .                       .@.   @@@@@:   .         
+          .   .  .@@@@ *#.                                    .#* @@@@.    .         
+                . .+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#        .       
+                     @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@.                 
+     .  .             .%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@.  ..               
+    .            .       *@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%.        .   .  .     
+                  .        .*@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#.                        
+           .              .    -#@@@@@@@@@@@@@@@@@@@@@@#- .    .                 .   
+       .     .         .             :+#@@@@@@@@%+:                   .              
+              ..                        .                     .                      
+                     .                                .         .                    
+        .                  .             .     .     .     .     .                   
+                   .      .                    .                     . .   ..        </pre>
+        </div>
+        <!-- Mail Form -->
+        <form action="https://formspree.io/f/mzezgyrn" method="POST" class="mail-form">
+            <div class="form-group">
+                <label for="name">Sender:</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Sender's e-mail:</label>
+                <input type="email" id="email" name="_replyto">
+            </div>
+
+            <div class="form-group">
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" rows="5" required></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">Send</button>
+        </form>
+    </div>
+</div>
