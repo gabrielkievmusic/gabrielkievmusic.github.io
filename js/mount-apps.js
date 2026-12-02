@@ -20,7 +20,7 @@ export function mountDesktopApps(isMobile = false) {
 
     // If it's the mobile version, load only certain apps
     const apps = isMobile
-        ? [aboutHTML, radioHTML, mailHTML]
+        ? [aboutHTML, radioHTML, mailHTML, userGuideHTML]
         : [aboutHTML, easelHTML, mailHTML, radioHTML, settingsHTML, userGuideHTML];
 
     desktop.insertAdjacentHTML('beforeend', apps.join('\n'));

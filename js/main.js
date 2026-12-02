@@ -11,17 +11,33 @@ import { initUISounds } from "./sound/ui-sounds.js";
 import { DesktopDrone } from "./sound/desktop-drone.js";
 import { initSettingsMenu } from "./apps/system-settings.js";
 
-mountDesktopApps();
+/* Check for mobile device */
+export const isMobile = window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
 
-initBoot();
+if (isMobile) {
+    document.documentElement.classList.add('is-mobile');
+}
+
+/* Mount the HTML */
+mountDesktopApps(isMobile);
+
+/* Initialization */
+// Always initialize
+initBoot(isMobile);
 initCRT();
 initWindows();
 
-initRadio();
-initEasel();
+// Initialize only on desktop version
+if (!isMobile) {
+    initEasel();
+    initSettingsMenu();
+}
+
+// Always initialize
 initCymaticCanvas();
+initRadio();
 initUserGuide();
-initSettingsMenu();
+
 
 initUIComponents();
 initUISounds();

@@ -1,8 +1,15 @@
 @use '../utils' as *;
+@use '../globals/mixins' as *;
 
 #about-window {
     width: 50%;
     height: 90%;
+
+    @include mobile {
+        width: 100%;
+        height: 100%;
+        max-width: 100%;
+    }
 }
 #about-content {
     font-family: $font-lucida;
@@ -12,37 +19,76 @@
     p {
         font-family: inherit;
         font-size: inherit;
+
+        @include mobile {
+            font-size: 0.9rem;
+        }
+    }
+
+    ul {
+        @include mobile {
+            font-size: 0.9rem;
+        }
     }
 }
 
-#about-img1 {
-    float: right;
+.about-bottom-section {
+    @include mobile {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+}
 
+
+.about-img {
     width: 200px;
     height: auto;
 
-    margin: 50px 20px 10px 20px;
-
     border: 1px solid var(--text-color);
+
+    @include mobile {
+        width: 128px;
+        height: auto;
+    }
+}
+#about-img1 {
+    float: right;
+    margin: 50px 20px 10px 20px; 
+    
+    @include mobile {
+        margin: 25px 10px 5px 10px;
+    }
 }
 #about-img2 {
     float: left;
-
-    width: 200px;
-    height: auto;
-
     margin: 0px 20px 10px 20px;
 
-    border: 1px solid var(--text-color);
+    @include mobile {
+        width: 256px;
+        height: auto;
+        float: none;
+        order: 1;
+        align-self: center;
+        margin: 20px 0 10px 0;
+    }
 }
 
 .about-links-section {
+    width: auto;
     height: auto;
     padding: 5px;
+    margin-bottom: 10px;
 
     display: flex;
     flex-direction: row;
     align-items: center;
     justify-content: space-around;
+
+    .desktop-icon {
+        @include mobile {
+            --icon-size: 64px;
+        }
+    }
 }
 

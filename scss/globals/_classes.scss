@@ -1,4 +1,35 @@
 @use '../utils' as *;
+@use '../globals/mixins' as *;
+
+.boot-screen {
+    // Screen
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--background-color);
+
+    // Flexbox
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 24px; // Space between logo and text
+
+    // Logo
+    img {
+        width: 180px;
+        height: auto;
+        max-width: 100%;
+    }
+
+    // Boot screen text
+    p {
+        color: var(--text-color);
+        font-family:  $font-system;
+        font-weight: 300;
+        font-size: 1.5rem;
+    }
+}
+
 
 /* Animation to swap icon image when hovering */
 @keyframes hover-icon-swap {
@@ -11,6 +42,8 @@
 }
 
 .desktop-icon {
+    --icon-size: 64px;
+
     width: 100px;
     height: 120px;
 
@@ -23,8 +56,8 @@
     cursor: pointer;
 
     img {
-        width: 64px;
-        height: 64px;
+        width: var(--icon-size);
+        height: var(--icon-size);
         object-fit: contain;
 
         image-rendering: pixelated;
@@ -48,6 +81,16 @@
 
     &:active img {
         transform: scale(1.05);
+    }
+
+    @include mobile {
+        width: auto;
+        height: auto;
+        grid-template-rows: auto 1fr;
+
+        --icon-size: 128px;
+
+        
     }
 }
 .desktop-icon.hover-change-img {

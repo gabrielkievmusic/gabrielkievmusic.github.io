@@ -1,8 +1,15 @@
 @use '../utils' as *;
+@use '../globals/mixins' as *;
 
 #user-guide-window {
     width: 55%;
     height: 75%;
+
+    @include mobile {
+        width: 100%;
+        height: 100%;
+        max-width: 100%;
+    }
 }
 
 #user-guide-content {

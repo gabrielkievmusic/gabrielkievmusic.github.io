@@ -1,8 +1,16 @@
 @use '../utils' as *;
+@use '../globals/mixins' as *;
+
 
 #mail-window {
     width: 65%;
     height: 85%;
+
+    @include mobile {
+        width: 100%;
+        height: 100%;
+        max-width: 100%;
+    }
 }
 #mail-content {
     width: 100%;

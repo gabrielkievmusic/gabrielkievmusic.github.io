@@ -1,0 +1,6 @@
+/* Mobile mixin */
+@mixin mobile {
+    html.is-mobile & {
+        @content;
+    }
+}

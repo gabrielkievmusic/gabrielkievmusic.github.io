@@ -28,6 +28,6 @@
     animation: crtSwitch 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
-#boot-screen p {
+.boot-screen .boot-prompt {
   animation: blink 2s infinite;
 }
