@@ -112,6 +112,8 @@ function stopHoverTone(element) {
     const synth = activeHovers.get(element);
     if (!synth) return;
 
+    clearTimeout(synth.timeoutId);
+
     const ctx = getAudioContext();
     const { osc, gain, filter, filterLFO } = synth;
     const t = ctx.currentTime;
@@ -119,7 +121,7 @@ function stopHoverTone(element) {
     /* Release envelopes */
     // Gain
     gain.gain.cancelScheduledValues(t);
-    gain.gain.setValueAtTime(gain.gain.value, t);
+    gain.gain.setValueAtTime(Math.max(gain.gain.value, 0.0001), t);
     gain.gain.exponentialRampToValueAtTime(0.001, t + hoverRelease);
     // Filter
     filter.frequency.cancelScheduledValues(t);
@@ -205,7 +207,9 @@ export function initUISounds() {
 
     /* --- ICON HOVERING --- */
     // Mouseover
-    document.addEventListener('mouseover', (e) => {
+    document.addEventListener('pointerover', (e) => {
+        if (e.pointerType !== 'mouse') return;
+
         const hoverTarget = e.target.closest('[data-hover="generative"]');
         if (hoverTarget) {
             if (!activeHovers.has(hoverTarget)) {
@@ -215,7 +219,9 @@ export function initUISounds() {
     });
 
     // Mouseout
-    document.addEventListener('mouseout', (e) => {
+    document.addEventListener('pointerout', (e) => {
+        if (e.pointerType !== 'mouse') return;
+
         const hoverTarget = e.target.closest('[data-hover="generative"]');
         if (hoverTarget) {
             if (!hoverTarget.contains(e.relatedTarget)) {
@@ -224,4 +230,18 @@ export function initUISounds() {
         }
     });
 
+    // Touch
+    document.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse') return;
+
+        const hoverTarget = e.target.closest('[data-hover="generative"]');
+        if (!hoverTarget) return;
+
+        if (activeHovers.has(hoverTarget)) stopHoverTone(hoverTarget);
+
+        playHoverTone(hoverTarget);
+        activeHovers.get(hoverTarget).timeoutId = setTimeout(() => {
+            stopHoverTone(hoverTarget);
+        }, 250);
+    });
 }

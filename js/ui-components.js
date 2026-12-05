@@ -38,30 +38,36 @@ export function initUIComponents() {
     let startY = 0;
     let startValue = 0;
     let linkedInput = null;
+    let activePointerId = null;
 
-    // On mousedown
+    // On pointerdown
     // Get the knob element, link to the corresponding hidden range input, store its initial position and value, and lock the cursor icon
-    document.addEventListener('mousedown', (e) => {
+    document.addEventListener('pointerdown', (e) => {
+        // Ignore right-clicks and multi-touch
+        if ((e.pointerType === 'mouse' && e.button !== 0) || activeKnob) return;
+
         const knob = e.target.closest('.ui-knob, .ui-knob-small');
-        if (knob) {
-            activeKnob = knob;
-            startY = e.clientY;  // Store initial Y position
+        if (!knob) return;
+        activeKnob = knob;
+        activePointerId = e.pointerId;
 
-            // Link range input to knob
-            linkedInput = knob.parentElement.querySelector('input[type="range"]');
-            startValue = parseFloat(linkedInput.value);  // Store initial value
+        const input = knob.parentElement.querySelector('input[type="range"]');
+        if (!input) return;
+        linkedInput = input;
 
-            // Lock cursor icon
-            document.body.style.cursor = 'ns-resize';
+        startY = e.clientY;  // Store initial Y position        
+        startValue = parseFloat(linkedInput.value);  // Store initial value
 
-            // Prevent text selection while dragging
-            e.preventDefault();
-        }   
+        knob.setPointerCapture(activePointerId);  // Capture pointer events for this knob
+
+        document.body.style.cursor = 'ns-resize'; // Lock cursor icon
+
+        e.preventDefault(); // Prevent text selection while dragging
     });
 
-    // On mousemove
-    document.addEventListener('mousemove', (e) => {
-        if (!activeKnob || !linkedInput) return;  // Exit if no active knob
+    // On pointermove
+    document.addEventListener('pointermove', (e) => {
+        if (!activeKnob || !linkedInput || e.pointerId !== activePointerId) return;  // Exit if no active knob
 
         const deltaY = startY - e.clientY;  // Calculate vertical movement
         
@@ -72,15 +78,11 @@ export function initUIComponents() {
         const max = parseFloat(linkedInput.max);
 
         const isLog = linkedInput.getAttribute('data-scale') === 'log';
-        let norm = 0;
+        let norm = isLog
+            ? Math.log(startValue / min) / Math.log(max / min)
+            : (startValue - min) / (max - min);
 
-        if (isLog) {
-            norm = Math.log(startValue / min) / Math.log(max / min);
-        } else {
-            norm = (startValue - min) / (max - min);
-        }
-
-        // Calculate new value
+        // Calculate value
         norm += deltaY * sensitivity;
         norm = Math.max(0, Math.min(1, norm));  // Clamp value within range
 
@@ -90,13 +92,10 @@ export function initUIComponents() {
             if (norm < parseFloat(snapThreshold)) norm = 0;
         }
 
-        let newValue;
-        if (isLog) {
-            newValue = min * Math.pow(max / min, norm);
-        } else {
-            newValue = min + norm * (max - min);
-        }
-        
+        let newValue = isLog
+            ? min * Math.pow(max / min, norm)
+            : min + norm * (max - min);
+                
         if (linkedInput.value !== newValue.toString()) {
             linkedInput.value = newValue;  // Update the hidden input
 
@@ -108,14 +107,19 @@ export function initUIComponents() {
         }
     });
 
-    // On mouseup
-    document.addEventListener('mouseup', () => {
-        if (activeKnob) {
+    // Function for pointerup or pointercancel events
+    function releaseKnob(e) {
+        if (activeKnob && e.pointerId === activePointerId) {
             activeKnob = null;
+            activePointerId = null;
             linkedInput = null;
             document.body.style.cursor = 'default';  // Reset cursor
         }
-    });
+    };
+
+    // On pointerup / pointercancel
+    document.addEventListener('pointerup', releaseKnob);
+    document.addEventListener('pointercancel', releaseKnob);
 
     // Function to map input value [0, 1] to rotation angle [-135, +135]
     function updateKnobPointer(knob, value, min, max, inputElement) {

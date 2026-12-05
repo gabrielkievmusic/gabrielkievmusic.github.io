@@ -18,14 +18,31 @@
     <div class="window-content" id="user-guide-content">
         
         <div class="side-toc" id="user-guide-toc">
-            <h2>Index</h2>
-            <ul class="toc-list">
-                <li class="toc-item active" data-target="guide-landing">1. Introduction</li>
-                <li class="toc-item" data-target="guide-license">2. License & Copyright</li>
-                <li class="toc-item" data-target="guide-system-info">3. System Info</li>
-                <li class="toc-item" data-target="guide-radio">Radio</li>
-                <li class="toc-item" data-target="guide-easel">Cymatic Easel</li>                      
-            </ul>
+            <!-- Collapsible bar -->
+            <button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false">
+                <span class="toc-toggle-label">Index: 1. Introduction</span>
+                <span class="toc-toggle-arrow">▾</span>
+            </button>
+
+            <!-- Title -->
+            <h2 class="toc-title">Index</h2>
+
+            <!-- Index content -->
+            <div class="toc-drawer">
+                <h3 class="toc-group-title">System</h3>
+                <ul class="toc-list">
+                    <li class="toc-item active" data-target="guide-landing">1. Introduction</li>
+                    <li class="toc-item" data-target="guide-license">2. License &amp; Copyright</li>
+                    <li class="toc-item" data-target="guide-system-info">3. System Info</li>
+                </ul>
+
+                <h3 class="toc-group-title">Modules</h3>
+                <ul class="toc-list" data-sort="alpha">
+                    <li class="toc-item" data-target="guide-radio">Radio</li>
+                    <li class="toc-item" data-target="guide-easel">Cymatic Easel</li>
+                </ul>
+            </div>
+            
         </div>
 
         <div class="entry-page"></div>

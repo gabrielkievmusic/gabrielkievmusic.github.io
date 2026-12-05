@@ -9,83 +9,220 @@
         width: 100%;
         height: 100%;
         max-width: 100%;
+        box-sizing: border-box;
     }
 }
 
 #user-guide-content {
     display: flex;
     flex-direction: row;
-
     padding: 0;
-    height: 100%;
-
+    flex: 1;
+    min-height: 0; // evita cortar o fim do scroll por causa do .window-header
     overflow: hidden;
+
+    @include mobile {
+        flex-direction: column;
+    }
 }
 
 /* Table of Contents */
 .side-toc {
-    flex: 0.3;
-    padding: 20px;
-
+    flex: 0 0 210px;
+    padding: 16px;
     border-right: 2px solid var(--text-color);
-
     overflow-y: auto;
-
     font-family: $font-system;
+    box-sizing: border-box;
+
+    @include mobile {
+        flex: 0 0 auto;
+        width: 100%;
+        padding: 0;
+        border-right: none;
+        border-bottom: 2px solid var(--text-color);
+        overflow: visible;
+    }
 }
+
+.toc-title {
+    margin: 0 0 12px 0;
+    font-size: 1.5rem;
+
+    @include mobile {
+        display: none;
+    }
+}
+
+.toc-toggle {
+    display: none;
+
+    @include mobile {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        padding: 12px 15px;
+        background-color: var(--background-color);
+        color: var(--text-color);
+        border: none;
+        font-family: $font-system;
+        font-size: 1.25rem;
+        text-align: left;
+        cursor: pointer;
+    }
+}
+
+.toc-toggle-arrow {
+    transition: transform 0.2s ease;
+
+    .side-toc.is-open & {
+        transform: rotate(180deg);
+    }
+}
+
+.toc-drawer {
+    @include mobile {
+        display: none;
+        padding: 10px 15px 15px;
+        border-top: 1px dashed var(--text-color);
+        max-height: 45dvh;
+        overflow-y: auto;
+
+        .side-toc.is-open & {
+            display: block;
+        }
+    }
+}
+
+.toc-group-title {
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    opacity: 0.7;
+    margin: 16px 0 6px 0;
+    padding-bottom: 3px;
+    border-bottom: 1px dashed var(--text-color);
+
+    &:first-of-type {
+        margin-top: 0;
+    }
+}
+
 .toc-list {
     list-style: none;
     padding-left: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
 }
+
 .toc-item {
     text-align: left;
-    
+    padding: 4px 8px;
+    font-size: 1.15rem;
     cursor: pointer;
-    transition: font-weight 0.2s;
+    transition: background-color 0.15s, color 0.15s;
 
     &:hover {
         text-shadow: 0 0 5px var(--text-color);
     }
-}
-.toc-item.active {
-    font-weight: bold;
-}
 
+    &.active {
+        background-color: var(--text-color);
+        color: var(--background-color);
+        text-shadow: none;
+
+        &::before {
+            content: '> ';
+        }
+    }
+
+    @include mobile {
+        padding: 8px 10px;
+        font-size: 1.25rem;
+    }
+}
 
 /* Entry pages */
 .entry-page {
     flex: 1;
-    padding: 20px;
-
+    min-height: 0;
+    padding: 24px 28px;
     font-family: $font-lucida;
-
     overflow-y: auto;
+    box-sizing: border-box;
+
+    @include mobile {
+        padding: 16px;
+    }
+
+    h2, h3 {
+        font-family: $font-system;
+        margin: 1.4em 0 0.5em 0;
+
+        &:first-child {
+            margin-top: 0;
+        }
+    }
+
+    p, li {
+        font-size: 0.92rem;
+        line-height: 1.55;
+        font-family: $font-lucida;
+
+        @include mobile {
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+    }
 
     p {
-        font-size: 0.9rem;
-        font-family: $font-lucida;
+        margin: 0 0 1em 0;
     }
-    ul {
-        font-size: 0.9rem;
-        font-family: $font-lucida;
+
+    ul, ol {
+        padding-left: 20px;
+        margin: 0 0 1em 0;
     }
-}
-.guide-section {
-    display: none;
-}
-.guide-section.active {
-    display: block
+
+    li {
+        margin-bottom: 0.35em;
+    }
 }
 
+.guide-section {
+    display: none;
+    max-width: 65ch;
+
+    &.active {
+        display: block;
+    }
+
+    @include mobile {
+        max-width: 100%;
+    }
+}
 
 /* Entry-specific */
 .radio-station-list-container {
     display: flex;
     flex-direction: row;
+    flex-wrap: wrap;
     justify-content: space-around;
     align-items: flex-start;
+    gap: 16px;
+
+    @include mobile {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
 }
+
 .radio-station-list {
     list-style: none;
     padding: 0;
+    margin: 0;
 }
