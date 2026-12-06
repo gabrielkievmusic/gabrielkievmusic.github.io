@@ -182,12 +182,12 @@ export function initUISounds() {
 
         /* Radio glass */
         else if (soundType === 'radio-glass') {
-            playSound('radio-glass', {volume: 1.0, pitchVar: 200});
+            playSound('radio-glass', {volume: 0.7, pitchVar: 200});
         }
 
         /* Click on the radio chassis */
         else if (soundType === 'radio-chassis-click') {
-            playSound('radio-chassis-click', {volume: 0.6, pitchVar: 50});
+            playSound('radio-chassis-click', {volume: 0.3, pitchVar: 50});
         }
         
         /* Digital button behavior */
