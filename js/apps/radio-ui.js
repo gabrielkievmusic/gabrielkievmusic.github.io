@@ -65,12 +65,12 @@ function updateTuningFriction(instantSpeed) {
     smoothedSpeed = smoothedSpeed * 0.55 + instantSpeed * 0.45;
 
     // Separate gain and timbre shapes to avoid artifacts
-    const timbreShape = Math.pow(smoothedSpeed, 2.0);
-    const gainShape = Math.pow(smoothedSpeed, 0.85);
+    const timbreShape = Math.pow(smoothedSpeed, 1.5);
+    const gainShape = Math.pow(smoothedSpeed, 0.95);
 
     frictionGain.gain.setTargetAtTime(gainShape * 0.3, t, 0.05);
     frictionSource.playbackRate.setTargetAtTime(0.5 + timbreShape * 1.0, t, 0.05);
-    frictionFilter.frequency.setTargetAtTime(100 + timbreShape * 3500, t, 0.05);
+    frictionFilter.frequency.setTargetAtTime(200 + timbreShape * 3500, t, 0.05);
 
     // Watchdog
     clearTimeout(frictionStopTimer);
@@ -300,11 +300,14 @@ export function initRadio() {
 
             /* Friction and end-stop sound logic */
             const now = performance.now();
-            if (lastDialProgress !== null) {
+            if (lastDialProgress === null) {
+                lastDialProgress = progress;
+                lastDialMoveTime = now;
+            } else {
                 const deltaProgress = progress - lastDialProgress;
 
                 if (Math.abs(deltaProgress) > 0.0001) {
-                    const dt = Math.min(Math.max((now - lastDialMoveTime) / 1000, 0.004), 0.2);
+                    const dt = Math.min(Math.max((now - lastDialMoveTime) / 1000, 0.004), 0.25);
                     const instantSpeed = Math.min((Math.abs(deltaProgress) / dt) / 0.8, 1.0);
 
                     // End-stop conditions
@@ -316,10 +319,11 @@ export function initRadio() {
                     } else {
                         updateTuningFriction(instantSpeed);
                     }
+
+                    lastDialProgress = progress;
+                    lastDialMoveTime = now;
                 }
             }
-            lastDialProgress = progress;
-            lastDialMoveTime = now;
 
             // Send freq value to radio-audio
             RadioAudio.setFrequency(val);
