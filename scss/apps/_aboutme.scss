@@ -54,10 +54,10 @@
 }
 #about-img1 {
     float: right;
-    margin: 50px 20px 10px 20px; 
+    margin: 0.25em 20px 10px 20px; 
     
     @include mobile {
-        margin: 25px 10px 5px 10px;
+        margin: 0.25em 0 5px 10px;
     }
 }
 #about-img2 {
@@ -70,7 +70,7 @@
         float: none;
         order: 1;
         align-self: center;
-        margin: 20px 0 10px 0;
+        margin: 0;
     }
 }
 

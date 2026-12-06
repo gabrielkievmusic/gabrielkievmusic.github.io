@@ -4,19 +4,18 @@ import { easelState } from '../apps/easel.js';
 /* Function to convert osc freq to HSL color and then to RGB */
 function getFreqColor(freq) {
     /* Define freq scale */
-    const minFreq = 20;
-    const maxFreq = 10000;
+    const minFreq = 40;
+    const maxFreq = 4000;
     const clampedFreq = Math.max(minFreq, Math.min(freq, maxFreq));
 
-    /* Get normalized position in scale */
-    let norm = (clampedFreq - minFreq) / (maxFreq - minFreq);
+    /* Map frequency to color according to log curve */
+    let t = Math.log2(clampedFreq / minFreq) / Math.log2(maxFreq / minFreq);
 
-    /* Use exponential curve to map colors */
-    let t = Math.pow(norm, 0.7);
-
+    // Stretch the reds
+    t = Math.pow(t, 1.8);
 
     /* Map to HSL */
-    let h = t * 0.85;  // stop it on magenta before turning red
+    let h = (-0.04 + t * 0.89 + 1) % 1;  // stop it on magenta before turning red
     let s = 1.0;  // max saturation
     let l = 0.5;  // mid lightness
 

@@ -144,6 +144,7 @@ export function initUISounds() {
     loadSound('radio-startup', './audio/samples/ui/radio-startup.wav');
     loadSound('radio-chassis-click', './audio/samples/ui/radio-chassis-click.wav');
     loadSound('radio-glass', './audio/samples/ui/radio-glass-click.wav');
+    loadSound('radio-freqknob-stop', './audio/samples/ui/radio-freqknob-stop.wav');
     loadSound('default-click', './audio/samples/ui/default-click.wav');
 
     

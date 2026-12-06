@@ -21,8 +21,8 @@
     -webkit-backdrop-filter: url(#crt-aberration);
 
     // Radial vignette for applying filter only on borders
-    mask-image: radial-gradient(circle at center, transparent 70%, black 100%);
-    -webkit-mask-image: radial-gradient(circle at center, transparent 70%, black 100%);
+    mask-image: radial-gradient(circle at center, transparent 50%, black 100%);
+    -webkit-mask-image: radial-gradient(circle at center, transparent 50%, black 100%);
 }
 
 /* CRT overlay div */

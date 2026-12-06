@@ -23,7 +23,7 @@ export function initWindows() {
         const infoBtn = win ? win.querySelector('.info-btn') : null;
 
         // Focus
-        win.addEventListener('mousedown', () => bringToFront(win));
+        win.addEventListener('pointerdown', () => bringToFront(win));
 
         // Close button
         if (closeBtn) {
@@ -72,8 +72,10 @@ export function initWindows() {
         });
     });
 
-    /* Initialize window drag functionality */
-    initWindowDrag(allWindows);
+    /* Initialize window drag functionality (if not on mobile version) */
+    if (!document.documentElement.classList.contains('is-mobile')) {
+        initWindowDrag(allWindows);
+    }
 }
 
 function initWindowDrag(allWindows) {
@@ -107,17 +109,30 @@ function initWindowDrag(allWindows) {
     /* Mouse moving */
     document.addEventListener('mousemove', (e) => {
         if (!activeWindow) return;
+        
+        // Get window and position
+        const container = activeWindow.offsetParent || document.getElementById('desktop');
+        const halfW = activeWindow.offsetWidth / 2;
+        const halfH = activeWindow.offsetHeight / 2;
+        const margin = 0;
 
-        activeWindow.style.left = `${e.clientX - offsetX}px`
-        activeWindow.style.top = `${e.clientY - offsetY}px`
+        // Limit to desktop border
+        const minLeft = halfW + margin;
+        const maxLeft = Math.max(minLeft, container.clientWidth - halfW - margin);
+        const minTop = halfH + margin;
+        const maxTop = Math.max(minTop, container.clientHeight - halfH - margin);
+
+        // Calculate position
+        const newLeft = Math.min(Math.max(e.clientX - offsetX, minLeft), maxLeft);
+        const newTop = Math.min(Math.max(e.clientY - offsetY, minTop), maxTop);
+
+        activeWindow.style.left = `${newLeft}px`;
+        activeWindow.style.top = `${newTop}px`;
     });
 
     /* Mouse released */
     document.addEventListener('mouseup', () => {
-        if (activeWindow) {
-            const header = activeWindow.querySelector('.window-header');
-            activeWindow = null;
-        }
+        activeWindow = null;
     });
 
 }

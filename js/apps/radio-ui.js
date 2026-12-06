@@ -2,6 +2,104 @@
 import { RadioAudio } from '../apps/radio-audio.js';
 import { bringToFront } from '../windows.js';
 import { playSound } from '../sound/audio-samples.js';
+import { getAudioContext, getUIBus } from '../sound/audio.js';
+
+/* Frequency knob friction sound engine */
+let frictionBuffer = null;
+let frictionSource = null;
+let frictionFilter = null;
+let frictionGain = null;
+let frictionStopTimer = null;
+
+async function loadTuningFriction(url) {
+    const response = await fetch(url);
+    const arrayBuffer = await response.arrayBuffer();
+    const ctx = getAudioContext();
+    frictionBuffer = await ctx.decodeAudioData(arrayBuffer);
+}
+
+// Function to create the buffer and node connections
+function ensureFrictionStarted() {
+    if (frictionSource || !frictionBuffer) return false;
+
+    // Get Audio Context
+    const ctx = getAudioContext();
+    const t = ctx.currentTime;
+
+    // Create buffer and loop it
+    frictionSource = ctx.createBufferSource();
+    frictionSource.buffer = frictionBuffer;
+    frictionSource.loop = true;
+
+    // Filter
+    frictionFilter = ctx.createBiquadFilter();
+    frictionFilter.type = 'lowpass';
+    frictionFilter.frequency.setValueAtTime(300, t);
+    frictionFilter.Q.setValueAtTime(1.1, t);
+
+    // Gain
+    frictionGain = ctx.createGain();
+    frictionGain.gain.setValueAtTime(0, t);
+
+    // Source -> Filter -> Gain -> UI Bus
+    frictionSource.connect(frictionFilter);
+    frictionFilter.connect(frictionGain);
+    frictionGain.connect(getUIBus());
+
+    frictionSource.start(t);
+    return true;
+}
+
+let smoothedSpeed = 0;
+
+// Function to update de friction sound according to the parameters defined inside
+function updateTuningFriction(instantSpeed) {
+    if (!frictionBuffer) return;
+
+    const ctx = getAudioContext();
+    if (ctx.state === 'suspended') ctx.resume();
+    if (!frictionSource && !ensureFrictionStarted()) return;
+
+    const t = ctx.currentTime;
+
+    smoothedSpeed = smoothedSpeed * 0.55 + instantSpeed * 0.45;
+
+    // Separate gain and timbre shapes to avoid artifacts
+    const timbreShape = Math.pow(smoothedSpeed, 2.0);
+    const gainShape = Math.pow(smoothedSpeed, 0.85);
+
+    frictionGain.gain.setTargetAtTime(gainShape * 0.3, t, 0.05);
+    frictionSource.playbackRate.setTargetAtTime(0.5 + timbreShape * 1.0, t, 0.05);
+    frictionFilter.frequency.setTargetAtTime(100 + timbreShape * 3500, t, 0.05);
+
+    // Watchdog
+    clearTimeout(frictionStopTimer);
+    frictionStopTimer = setTimeout(() => {
+        smoothedSpeed = 0;
+        if (frictionGain) {
+            frictionGain.gain.setTargetAtTime(0, ctx.currentTime, 0.08);
+        }
+    }, 160);
+}
+
+// Triggers the needle's end-stop sound according to speed
+function triggerTuningEndStop(instantSpeed) {
+    const impactSpeed = Math.max(instantSpeed, smoothedSpeed);
+    const impactCurve = Math.pow(impactSpeed, 2.0);
+
+    playSound('radio-freqknob-stop', {
+        volume: 0.01 + impactCurve * 3.0,
+        playbackRate: 0.6 + impactCurve * 2.5,
+        pitchVar: 30
+    });
+
+    clearTimeout(frictionStopTimer);
+    smoothedSpeed = 0;
+    if (frictionGain) {
+        frictionGain.gain.setTargetAtTime(0, getAudioContext().currentTime, 0.015);
+    }
+}
+
 
 export function initRadio() {
     const radioIcon = document.getElementById('radio-icon');
@@ -15,6 +113,9 @@ export function initRadio() {
     const volInput = radioWidget.querySelector('.radio-volume-input');
 
     if (!radioIcon || !radioWidget) return;
+
+    /* Load tune knob friction sound */
+    loadTuningFriction('./audio/samples/ui/radio-freqknob-glide.wav');
 
     /* Z-Index */
     radioWidget.addEventListener('mousedown', () => bringToFront(radioWidget));
@@ -180,9 +281,11 @@ export function initRadio() {
     }
 
 
-    /* Needle position */
+    /* Needle position and friction sound */
     const tuneInput = radioWidget.querySelector('.radio-freq-input');
     const needle = radioWidget.querySelector('.dial-needle');
+    let lastDialProgress = null;
+    let lastDialMoveTime = 0;
 
     if (tuneInput && needle) {
         tuneInput.addEventListener('input', (e) => {
@@ -191,11 +294,32 @@ export function initRadio() {
             const max = parseFloat(e.target.max);
 
             const progress = (val - min) / (max - min);
-            let percent = progress * 100;
-            // Clamp to fit glass
-            percent = Math.max(2, Math.min(98, percent));
+            const percent = 2 + (progress * 96);
 
             needle.style.left = `${percent}%`;
+
+            /* Friction and end-stop sound logic */
+            const now = performance.now();
+            if (lastDialProgress !== null) {
+                const deltaProgress = progress - lastDialProgress;
+
+                if (Math.abs(deltaProgress) > 0.0001) {
+                    const dt = Math.min(Math.max((now - lastDialMoveTime) / 1000, 0.004), 0.2);
+                    const instantSpeed = Math.min((Math.abs(deltaProgress) / dt) / 0.8, 1.0);
+
+                    // End-stop conditions
+                    const hitLeft = progress <= 0.001 && lastDialProgress > 0.001;
+                    const hitRight = progress >= 0.999 && lastDialProgress < 0.999;
+
+                    if (hitLeft || hitRight) {
+                        triggerTuningEndStop(instantSpeed);
+                    } else {
+                        updateTuningFriction(instantSpeed);
+                    }
+                }
+            }
+            lastDialProgress = progress;
+            lastDialMoveTime = now;
 
             // Send freq value to radio-audio
             RadioAudio.setFrequency(val);
@@ -288,9 +412,12 @@ export function initRadio() {
 
             const startFreq = parseFloat(tuneInput.value);
             const distance = targetFreq - startFreq;
+            const min = parseFloat(tuneInput.min);
+            const max = parseFloat(tuneInput.max);
+            const normDist = Math.abs(distance) / (max-min);
             
             // Duration based on distance
-            const duration = Math.max(1000, Math.abs(distance) * 250);
+            const duration = Math.max(1000, normDist * 6000);
 
             const startTime = performance.now();
             const animateSeek = (currentTime) => {

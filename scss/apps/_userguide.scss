@@ -88,10 +88,11 @@
         border-top: 1px dashed var(--text-color);
         max-height: 45dvh;
         overflow-y: auto;
-
-        .side-toc.is-open & {
-            display: block;
-        }
+    }
+}
+.side-toc.is-open .toc-drawer {
+    @include mobile {
+        display: block;
     }
 }
 
@@ -221,7 +222,7 @@
     }
 }
 
-.radio-station-list {
+.entry-page .radio-station-list {
     list-style: none;
     padding: 0;
     margin: 0;

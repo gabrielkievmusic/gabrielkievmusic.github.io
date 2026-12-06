@@ -27,8 +27,8 @@
                     <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" in="SourceGraphic" result="Blue" />
     
                     <!-- Shift Red and Blue -->
-                    <feOffset in="Red" dx="-0.5" dy="0" result="RedShifted" />
-                    <feOffset in="Blue" dx="0.5" dy="0" result="BlueShifted" />
+                    <feOffset in="Red" dx="-1" dy="0" result="RedShifted" />
+                    <feOffset in="Blue" dx="1" dy="0" result="BlueShifted" />
     
                     <!-- Mix back RGB -->
                     <feBlend mode="screen" in="RedShifted" in2="Green" result="RedGreen" />

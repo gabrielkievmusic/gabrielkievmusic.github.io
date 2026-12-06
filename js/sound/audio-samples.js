@@ -26,6 +26,7 @@ export function playSound(name, options = {}) {
 
     const ctx = getAudioContext();
     const baseVolume = options.volume !== undefined ? options.volume : 0.8;
+    const baseRate = options.playbackRate !== undefined ? options.playbackRate : 1.0;
     const pitchVar = options.pitchVar || 0;
     const volVar = options.volVar || 0;
 
@@ -33,11 +34,14 @@ export function playSound(name, options = {}) {
     const source = ctx.createBufferSource();
     source.buffer = buffer;
 
+    // Apply base playbackRate
+    source.playbackRate.value = Math.max(0.05, baseRate);
+
     // Random modulation of pitch and volume
     const randomDetune = (Math.random() * pitchVar) - (pitchVar / 2);
     const randomVolume = baseVolume + (Math.random() * volVar) - (volVar / 2);
     
-    // Apply detune
+    // Apply detune combined with playbackRate
     if (source.detune) {
         source.detune.value = randomDetune;
     }
