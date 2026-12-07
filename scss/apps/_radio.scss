@@ -24,10 +24,22 @@ $radio-texture-spacing: 3.5px;
 #radio-widget.radio-minimized {
     transform: translateY(calc(100% - 65px));
     cursor: pointer;
+
+    .radio-antenna {
+        height: 10px;
+        transform: rotate(0deg);
+    }
+
+    .antenna-tip {
+        pointer-events: none;
+    }
 }
 
 /* ---------- Chassis ---------- */
 .radio-chassis {
+    position: relative;
+    z-index: 2;
+
     width: 100%;
     height: 100%;
 
@@ -53,6 +65,106 @@ $radio-texture-spacing: 3.5px;
     padding: 12px;
     gap: 12px;
 }
+
+/* ---------- Antenna ---------- */
+.radio-antenna-mount {
+    position: absolute;
+    top: 2px;
+    left: 36px;
+    width: 0;
+    height: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.antenna-base {
+    position: absolute;
+    bottom: 0;
+    left: -10px;
+    width: 20px;
+    height: 8px;
+    z-index: 2;
+
+    background-color: $radio-fg;
+    border-radius: 10px 10px 0 0;
+    border-bottom: 3.5px solid $radio-bg;
+}
+
+.radio-antenna {
+    position: absolute;
+    bottom: 0;
+    left: -4px;
+    width: 8px;
+    height: var(--ant-height, 10px);
+    z-index: 1;
+    
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    
+    transform-origin: bottom center;
+    transform: rotate(var(--ant-angle, 0deg));
+    transition: 
+        height 0.35s cubic-bezier(0.25, 1, 0.5, 1),
+        transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+
+    &.is-dragging {
+        transition: none;
+    }
+}
+
+.antenna-segment {
+    box-sizing: border-box;
+    flex: 1;
+    background-color: $radio-bg;
+    border: 2px solid $radio-fg;
+    border-bottom: none;
+
+    &.seg-base {
+        width: 8px;
+    }
+    &.seg-mid {
+        width: 6px;
+    }
+    &.seg-top {
+        width: 3px;
+        border: none;
+        background-color: $radio-fg;
+    }
+}
+
+.antenna-tip {
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    box-sizing: border-box;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: $radio-fg;
+    border: 2px solid $radio-fg;
+
+    pointer-events: auto;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+    transition: background-color 0.15s ease;
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: -17px;
+    }
+}
+
+.radio-antenna.is-dragging .antenna-tip {
+    cursor: grabbing;
+    //background-color: $radio-fg;
+}
+
 
 /* ---------- Top section ---------- */
 .radio-top-section {
@@ -235,7 +347,7 @@ $radio-texture-spacing: 3.5px;
     border-radius: 10px;
     box-shadow: inset 1px 1px 0px 0px $radio-fg;
 
-    padding: 4px 8px;
+    padding: 4px 0;
     overflow: hidden;
 }
 #radio-widget.is-powered-on .dial-glass {
@@ -253,34 +365,82 @@ $radio-texture-spacing: 3.5px;
 .dial-band {
     display: flex;
     flex-direction: column;
-    margin-bottom: 9px;
-    margin-top: 1px;
+    width: auto;
+    margin: 1px 5% 12px;
 }
 
 .scale-numbers {
-    display: flex;
-    justify-content: space-between;
+    position: relative;
+    height: 11px;
 
-    font-size: 10px;
+    font-size: 9px;
     font-weight: 500;
-    color: color-mix(in srgb, #{$radio-fg} 70%, transparent);
+    color: color-mix(in srgb, #{$radio-fg} 75%, transparent);
     font-family: $font-system;
+
+    span {
+        position: absolute;
+        top: 0;
+        left: calc((var(--f) - var(--min)) / (var(--max) - var(--min)) * 100%);
+        transform: translateX(-50%); // centraliza o número exatamente sobre o traço
+        white-space: nowrap;
+    }
 }
 
 .scale-ticks {
-    width: calc(100% - 4px);
+    width: 100%;
     height: 8px;
-    margin-left: 4px;
+}
 
-    background-image: repeating-linear-gradient(
-        to right,
-        color-mix(in srgb, #{$radio-fg} 70%, transparent),
-        color-mix(in srgb, #{$radio-fg} 70%, transparent) 2px,
-        color-mix(in srgb, #{$radio-bg} 20%, transparent) 2px,
-        color-mix(in srgb, #{$radio-bg} 20%, transparent) 3px,
-        transparent 3px,
-        transparent 10px
-    );
+$tick-major: color-mix(in srgb, #{$radio-fg} 85%, transparent);
+$tick-minor: color-mix(in srgb, #{$radio-fg} 45%, transparent);
+
+#fm-band .scale-ticks {
+    background-image:
+        repeating-linear-gradient(
+            to right,
+            transparent 0,
+            transparent calc(8.3333% - 1px),
+            $tick-major calc(8.3333% - 1px),
+            $tick-major calc(8.3333% + 1px),
+            transparent calc(8.3333% + 1px),
+            transparent 20.8333%
+        ),
+        repeating-linear-gradient(
+            to right,
+            $tick-minor 0,
+            $tick-minor 1px,
+            transparent 1px,
+            transparent calc((100% - 1px) / 24)
+        );
+    background-size: 100% 8px, 100% 4px;
+    background-position: left bottom, left bottom;
+    background-repeat: no-repeat;
+}
+
+#am-band .scale-ticks {
+    background-image:
+        repeating-linear-gradient(
+            to right,
+            transparent 0,
+            transparent calc(7.2727% - 1px),
+            $tick-major calc(7.2727% - 1px),
+            $tick-major calc(7.2727% + 1px),
+            transparent calc(7.2727% + 1px),
+            transparent 9.0909%
+        ),
+        repeating-linear-gradient(
+            to right,
+            transparent 0,
+            transparent calc(2.7273% - 0.5px),
+            $tick-minor calc(2.7273% - 0.5px),
+            $tick-minor calc(2.7273% + 0.5px),
+            transparent calc(2.7273% + 0.5px),
+            transparent 4.5455%
+        );
+    background-size: 100% 8px, 100% 4px;
+    background-position: left bottom, left bottom;
+    background-repeat: no-repeat;
 }
 
 .dial-needle {
@@ -288,12 +448,13 @@ $radio-texture-spacing: 3.5px;
     top: 0;
     bottom: 0;
     left: 45%;
+    transform: translateX(-50%);
 
     width: 2px;
     background-color: $radio-fg;
     z-index: 10;
 
-    box-shadow: -2px 0 0 $radio-bg, 2px 0 0 $radio-bg;
+    box-shadow: -1px 0 0 $radio-bg, 1px 0 0 $radio-bg;
 }
 
 /* ---------- Bottom section ---------- */

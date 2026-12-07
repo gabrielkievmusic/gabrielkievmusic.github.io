@@ -68,7 +68,7 @@ function updateTuningFriction(instantSpeed) {
     const timbreShape = Math.pow(smoothedSpeed, 1.5);
     const gainShape = Math.pow(smoothedSpeed, 0.95);
 
-    frictionGain.gain.setTargetAtTime(gainShape * 0.3, t, 0.05);
+    frictionGain.gain.setTargetAtTime(gainShape * 0.8, t, 0.05);
     frictionSource.playbackRate.setTargetAtTime(0.5 + timbreShape * 1.0, t, 0.05);
     frictionFilter.frequency.setTargetAtTime(200 + timbreShape * 3500, t, 0.05);
 
@@ -294,7 +294,7 @@ export function initRadio() {
             const max = parseFloat(e.target.max);
 
             const progress = (val - min) / (max - min);
-            const percent = 2 + (progress * 96);
+            const percent = 5 + (progress * 90);
 
             needle.style.left = `${percent}%`;
 
@@ -340,7 +340,7 @@ export function initRadio() {
 
     /* Warmup Logic */
     let warmupStartTime = 0;
-    const WARMUP_DURATION = 20000;
+    const WARMUP_DURATION = 10000;
     let isWarmingUp = false;
     let isEyeActive = false;
 
@@ -461,5 +461,102 @@ export function initRadio() {
 
         btnDown.addEventListener('click', () => startSeek(-1));
         btnUp.addEventListener('click', () => startSeek(1));
+    }
+
+    /* Antenna Logic */
+    const antennaMount = radioWidget.querySelector('.radio-antenna-mount');
+    const antennaEl = radioWidget.querySelector('#radio-antenna');
+    const antennaTip = radioWidget.querySelector('.antenna-tip');
+
+    if (antennaMount && antennaEl && antennaTip) {
+        const MIN_HEIGHT = 10;
+        const MAX_ANGLE = 75;
+        const SNAP_THRESHOLD = 0.12;
+
+        let antPointerId = null;
+        let antExtension = 0; // [0, 1]
+        let antAngle = 0;     // [-75, 75] deg
+
+        // Adjust max height on mobile
+        const getMaxHeight = () =>
+            document.documentElement.classList.contains('is-mobile') ? 90 : 175;
+
+        // Apply height and angle
+        const applyAntennaState = (extension, angle) => {
+            antExtension = extension;
+            antAngle = angle;
+
+            const maxHeight = getMaxHeight();
+            const heightPx = MIN_HEIGHT + extension * (maxHeight - MIN_HEIGHT);
+
+            antennaEl.style.setProperty('--ant-height', `${heightPx.toFixed(1)}px`);
+            antennaEl.style.setProperty('--ant-angle', `${angle.toFixed(1)}deg`);
+
+            // TEMP
+            if (typeof RadioAudio.setAntennaState === 'function') {
+                RadioAudio.setAntennaState(extension, angle);
+            }
+        };
+
+        // Cursor logic
+        const updateFromPointer = (clientX, clientY) => {
+            const pivot = antennaMount.getBoundingClientRect();
+            const dx = clientX - pivot.left;
+            const dy = clientY - pivot.top;
+
+            // Angle to normal
+            const rawAngle = Math.atan2(dx, -Math.min(dy, -0.001)) * (180 / Math.PI);
+            const clampedAngle = Math.max(-MAX_ANGLE, Math.min(MAX_ANGLE, rawAngle));
+
+            // Vertical projection
+            const rad = clampedAngle * (Math.PI / 180);
+            const projectedDist = dx * Math.sin(rad) - dy * Math.cos(rad);
+
+            const maxHeight = getMaxHeight();
+            const extension = Math.max(0, Math.min(1, (projectedDist - MIN_HEIGHT) / (maxHeight - MIN_HEIGHT)));
+
+            // Smooth straightening when close to base
+            const angleScale = Math.min(1, extension / 0.15);
+            const finalAngle = clampedAngle * angleScale;
+
+            applyAntennaState(extension, finalAngle);
+        };
+
+        // Pointerdown
+        antennaTip.addEventListener('pointerdown', (e) => {
+            if ((e.pointerType === 'mouse' && e.button !== 0) || antPointerId !== null) return;
+            if (radioWidget.classList.contains('radio-minimized')) return;
+
+            e.stopPropagation();
+            e.preventDefault();
+
+            antPointerId = e.pointerId;
+            antennaTip.setPointerCapture(antPointerId);
+            antennaEl.classList.add('is-dragging');
+            bringToFront(radioWidget);
+        });
+
+        // Pointermove
+        antennaTip.addEventListener('pointermove', (e) => {
+            if (e.pointerId !== antPointerId) return;
+            updateFromPointer(e.clientX, e.clientY);
+        });
+
+        // Release pointer
+        const releaseAntenna = (e) => {
+            if (e.pointerId !== antPointerId) return;
+
+            antPointerId = null;
+            antennaEl.classList.remove('is-dragging');
+
+            // Snap de volta ao repouso se soltar perto da base
+            if (antExtension < SNAP_THRESHOLD) {
+                applyAntennaState(0, 0);
+            }
+        };
+
+        antennaTip.addEventListener('pointerup', releaseAntenna);
+        antennaTip.addEventListener('pointercancel', releaseAntenna);
+        antennaTip.addEventListener('click', (e) => e.stopPropagation());
     }
 }

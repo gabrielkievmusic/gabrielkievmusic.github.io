@@ -5,6 +5,17 @@
 </div>
 <!-- Radio widget -->
 <div id="radio-widget">
+    <!-- Antenna -->
+    <div class="radio-antenna-mount">
+        <div class="antenna-base"></div>
+        <div class="radio-antenna" id="radio-antenna">
+            <div class="antenna-segment seg-base"></div>
+            <div class="antenna-segment seg-mid"></div>
+            <div class="antenna-segment seg-top"></div>
+            <div class="antenna-tip" role="slider" aria-label="Radio antenna"></div>
+        </div>
+    </div>
+
     <!-- Radio chassis -->
     <div class="radio-chassis" data-sound="radio-chassis-click">
 
@@ -32,25 +43,28 @@
 
             <!-- Frequency dial -->
             <div class="dial-glass" data-sound="radio-glass">
-                <!-- FM band -->
-                <div class="dial-band" id="fm-band">
-                    <!-- Scale -->
+                <!-- FM band (86–110 MHz) -->
+                <div class="dial-band" id="fm-band" style="--min: 86; --max: 110;">
                     <div class="scale-numbers">
-                        <span>88</span><span>98</span><span>108</span>
+                        <span style="--f: 88">88</span>
+                        <span style="--f: 93">93</span>
+                        <span style="--f: 98">98</span>
+                        <span style="--f: 103">103</span>
+                        <span style="--f: 108">108</span>
                     </div>
-                    
-                    <!-- Scale ticks -->
                     <div class="scale-ticks"></div>
                 </div>
 
-                <!-- AM band -->
-                <div class="dial-band" id="am-band">
-                    <!-- Scale -->
+                <!-- AM band (52–162 -> 520–1620 kHz) -->
+                <div class="dial-band" id="am-band" style="--min: 52; --max: 162;">
                     <div class="scale-numbers">
-                        <span>54</span><span>100</span><span>160</span>
+                        <span style="--f: 60">60</span>
+                        <span style="--f: 80">80</span>
+                        <span style="--f: 100">100</span>
+                        <span style="--f: 120">120</span>
+                        <span style="--f: 140">140</span>
+                        <span style="--f: 160">160</span>
                     </div>
-                    
-                    <!-- Scale ticks -->
                     <div class="scale-ticks"></div>
                 </div>
 
