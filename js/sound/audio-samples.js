@@ -12,7 +12,7 @@ export async function loadSound(name, url) {
         const arrayBuffer = await response.arrayBuffer();
         const audioBuffer = await ctx.decodeAudioData(arrayBuffer);
         audioBuffers[name] = audioBuffer;
-        console.log(`Sound '${name}' loaded succesfully.`);
+        //console.log(`Sound '${name}' loaded succesfully.`);
     } catch (error) {
         console.error(`Error loading sound '${name}':`, error);
     }

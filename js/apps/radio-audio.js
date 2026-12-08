@@ -77,8 +77,8 @@ const stationConfigs = [
     },
 
     {
-        id: 'am-99',
-        freq: 99,
+        id: 'am-108',
+        freq: 108,
         isBanked: true,
         tracks: [
             {file: 'anomnia-live-ferrobar.mp3', link:'https://www.youtube.com/watch?v=aAS-VTi6bpY'}
@@ -220,7 +220,7 @@ class RadioStation {
         /* Inside tuning window, volume > 0, inside antenna range */
         // Tuning window width
         const tuningWindow = this.band === 'fm' ? 3.5 : 6;
-        const lockWindow = 0.25; // zona central onde a sintonia crava em 1.0 exato
+        const lockWindow = 0.15;
         const distance = Math.abs(currentFreq - this.freq);
         let tuneFactor = 0;
 
