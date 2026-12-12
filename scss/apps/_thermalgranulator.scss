@@ -1,0 +1,113 @@
+@use '../utils' as *;
+
+#tg-window {
+    width: 90%;
+    height: 90%;
+    flex-direction: column;
+}
+
+#tg-content {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
+    gap: 14px;
+    padding: 12px;
+    font-family: $font-lucida;
+    font-size: 12px;
+}
+
+.tg-controls {
+    flex: 0 0 50%;     
+    min-width: 220px;
+    min-height: 0;
+    padding-right: 8px;
+    overflow-y: auto;      
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.tg-viewport {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.tg-canvas-wrapper {
+    flex: 1;                
+    min-height: 0;
+    width: 100%;
+    container-type: size;   
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#tg-canvas {
+    width: 100cqmin;        
+    height: 100cqmin;
+    box-sizing: border-box;
+    display: block;
+    background: #000000;
+    border: 1px solid #ffffff;
+    cursor: crosshair;
+    touch-action: none;
+}
+
+.tg-readout {
+    flex-shrink: 0;        
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    padding: 6px 8px;
+    background: #000000;
+    color: #9fe870;
+    border: 1px solid #444;
+    font-size: 11px;
+}
+
+.tg-control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    input[type="range"] {
+        width: 100%;
+    }
+}
+
+.tg-checkbox-row {
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+}
+
+.tg-actions {
+    display: flex;
+    gap: 6px;
+
+    button {
+        flex: 1;
+        padding: 5px 6px;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 11px;
+    }
+}
+
+.tg-telemetry-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    #tg-telemetry-status {
+        font-size: 11px;
+        opacity: 0.8;
+    }
+}

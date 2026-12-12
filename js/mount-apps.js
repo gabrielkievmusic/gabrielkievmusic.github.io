@@ -5,6 +5,7 @@ import mailHTML from '../html/apps/mail.html?raw';
 import radioHTML from '../html/apps/radio.html?raw';
 import settingsHTML from '../html/apps/settings.html?raw';
 import userGuideHTML from '../html/apps/user-guide.html?raw';
+import thermalGranulatorHTML from '../html/apps/thermal-granulator.html?raw';
 
 // Load all user guide pages from the 'html/guide/' folder
 const guideModules = import.meta.glob('../html/guide/*.html', {
@@ -21,7 +22,7 @@ export function mountDesktopApps(isMobile = false) {
     // If it's the mobile version, load only certain apps
     const apps = isMobile
         ? [aboutHTML, radioHTML, mailHTML, userGuideHTML]
-        : [aboutHTML, easelHTML, mailHTML, radioHTML, settingsHTML, userGuideHTML];
+        : [aboutHTML, easelHTML, mailHTML, radioHTML, settingsHTML, thermalGranulatorHTML, userGuideHTML];
 
     desktop.insertAdjacentHTML('beforeend', apps.join('\n'));
 

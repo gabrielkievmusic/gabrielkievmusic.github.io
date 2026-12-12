@@ -10,6 +10,7 @@ import { initUserGuide } from "./apps/user-guide.js";
 import { initUISounds } from "./sound/ui-sounds.js";
 import { DesktopDrone } from "./sound/desktop-drone.js";
 import { initSettingsMenu } from "./apps/system-settings.js";
+import { initThermodynamicGranulator } from "./apps/tg-ui.js";
 
 /* Check for mobile device */
 export const isMobile = window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
@@ -31,6 +32,7 @@ initWindows();
 if (!isMobile) {
     initEasel();
     initSettingsMenu();
+    initThermodynamicGranulator();
 }
 
 // Always initialize

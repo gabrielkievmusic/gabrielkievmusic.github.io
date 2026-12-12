@@ -1,0 +1,90 @@
+<!-- Thermodynamic Granulator -->
+<div class="desktop-icon hover-change-img" id="tg-icon" data-app="tg" data-hover="generative"
+        style="--icon-default: url('/images/icons/tg-icon.png');
+            --icon-hover: url('/images/icons/tg-hover-icon.png');">
+    <img src="/images/icons/tg-icon.png" alt="Thermodynamic Granulator">
+    <p>Thermodynamic Granulator</p>
+</div>
+<!-- Thermal Granulator window -->
+<div class="window" id="tg-window">
+    <!-- Window header -->
+    <div class="window-header">
+        <span class="window-title">Thermodynamic Granulator</span>
+        <div class="window-controls">
+            <button class="close-btn" id="close-tg">X</button>
+        </div>
+    </div>
+
+    <!-- Window content -->
+    <div class="window-content" id="tg-content">
+
+        <!-- Left side: Controls -->
+        <div class="tg-controls">
+            <!-- Temperature -->
+            <div class="tg-control-group">
+                <label for="tg-temp">Temperature (T*): <span class="slider-value" id="tg-label-temp">0.80</span></label>
+                <input type="range" class="hslider" id="tg-temp" min="0.01" max="2.00" step="0.01" value="0.02">
+            </div>
+
+            <!-- Number of particles -->
+            <div class="tg-control-group">
+                <label for="tg-particles">Particles (N): <span class="slider-value" id="tg-label-particles">64</span></label>
+                <input type="range" class="hslider" id="tg-particles" min="1" max="128" step="1" value="64">
+            </div>
+
+            <!-- Box size -->
+            <div class="tg-control-group">
+                <label for="tg-box-size">Box Size (L*): <span class="slider-value" id="tg-label-box">10.0</span></label>
+                <input type="range" class="hslider" id="tg-box-size" min="6.0" max="32.0" step="0.1" value="10.0">
+            </div>
+
+            <!-- Boundary conditions -->
+            <div class="tg-control-group">
+                <label for="tg-boundary">Boundaries:</label>
+                <select id="tg-boundary">
+                    <option value="rigid" selected>Rigid Walls</option>
+                    <option value="periodic">Periodic</option>
+                </select>
+            </div>
+
+            <!-- Thermostat -->
+            <div class="tg-control-group tg-checkbox-row">
+                <input type="checkbox" id="tg-thermostat" checked>
+                <label for="tg-thermostat">Berendsen Thermostat</label>
+            </div>
+
+            <!-- Actions -->
+            <div class="tg-actions">
+                <button type="button" id="tg-btn-pause">Pause</button>
+                <button type="button" id="tg-btn-reset">Reset</button>
+            </div>
+
+            <hr>
+
+            <!-- Telemetry -->
+            <div class="tg-telemetry-panel">
+                <small>Telemetry</small>
+                <div class="tg-actions">
+                    <button type="button" id="tg-btn-record">Rec CSV</button>
+                    <button type="button" id="tg-btn-export" disabled>Export</button>
+                </div>
+                <span id="tg-telemetry-status">0 samples</span>
+            </div>
+
+        </div>
+
+        <!-- Right side: Simulation -->
+        <div class="tg-viewport">
+            <div class="tg-canvas-wrapper">
+                <canvas id="tg-canvas" width="600" height="600"></canvas>
+            </div>
+            <div class="tg-readout" id="tg-readout">
+                <span>T*: <strong id="tg-val-temp-inst">0.00</strong></span>
+                <span>K*: <strong id="tg-val-ke">0.00</strong></span>
+                <span>U*: <strong id="tg-val-pe">0.00</strong></span>
+                <span>E*: <strong id="tg-val-etot">0.00</strong></span>
+            </div>
+        </div>
+        
+    </div>
+</div>

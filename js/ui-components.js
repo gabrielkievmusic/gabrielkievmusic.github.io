@@ -23,14 +23,21 @@ export function initUIComponents() {
 
     sliders.forEach(slider => {
         const output = slider.parentElement.querySelector('.slider-value');
+        if (!output) return;
 
-        slider.addEventListener('input', (e) => {
-            const currentValue = e.target.value;
+        const step = slider.getAttribute('step') || '1';
+        const decimalPlaces = step.includes('.') ? step.split('.')[1].length : 0;
 
-            if (output) {
-                output.textContent = currentValue;
-            }
-        });
+        const syncValue = () => {
+            const num = parseFloat(slider.value);
+            output.textContent = Number.isNaN(num) || step === 'any'
+                ? slider.value
+                : num.toFixed(decimalPlaces);
+        };
+
+        syncValue();
+
+        slider.addEventListener('input', syncValue);
     });
 
     /* --- Initialize knobs --- */
